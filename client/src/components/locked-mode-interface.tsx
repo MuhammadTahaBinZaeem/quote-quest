@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Crown, Trophy, TrendingUp, Quote, Calendar, Clock, Tag } from "lucide-react";
-import type { User, UserStats } from "@shared/schema";
+import type { DailyQuote, User, UserStats } from "@shared/schema";
 
 interface LockedModeInterfaceProps {
   user: User;
@@ -8,7 +8,7 @@ interface LockedModeInterfaceProps {
 }
 
 export default function LockedModeInterface({ user, stats }: LockedModeInterfaceProps) {
-  const { data: dailyQuoteData, isLoading } = useQuery({
+  const { data: dailyQuoteData, isLoading } = useQuery<{ dailyQuote?: DailyQuote }>({
     queryKey: ['/api/quotes/daily'],
     enabled: !!user?.isLocked,
   });
