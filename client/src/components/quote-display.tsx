@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { Quote, Tag, Clock } from "lucide-react";
-import type { User } from "@shared/schema";
+import type { Quote as QuoteType, User } from "@shared/schema";
 
 interface QuoteDisplayProps {
   user?: User;
 }
 
 export default function QuoteDisplay({ user }: QuoteDisplayProps) {
-  const { data: quoteData, isLoading } = useQuery({
+  const { data: quoteData, isLoading } = useQuery<{ quote?: QuoteType; isDaily?: boolean }>({
     queryKey: ['/api/quotes/latest'],
     enabled: !!user,
   });
@@ -46,7 +46,9 @@ export default function QuoteDisplay({ user }: QuoteDisplayProps) {
     );
   }
 
-  const formatTimestamp = (timestamp: string) => {
+  const formatTimestamp = (timestamp?: string | Date | null) => {
+    if (!timestamp) return 'Generated just now';
+
     const date = new Date(timestamp);
     const now = new Date();
     const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60));

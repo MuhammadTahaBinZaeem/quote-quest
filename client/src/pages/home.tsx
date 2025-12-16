@@ -13,7 +13,7 @@ export default function Home() {
   const [showCongratulationModal, setShowCongratulationModal] = useState(false);
   const [congratulationData, setCongratulationData] = useState<any>(null);
 
-  const { data: userData, isLoading } = useQuery({
+  const { data: userData, isLoading } = useQuery<{ user: User; stats: UserStats }>({
     queryKey: ['/api/user'],
   });
 
@@ -43,7 +43,7 @@ export default function Home() {
   }
 
   // Show locked mode interface if user is locked
-  if (user?.isLocked) {
+  if (user?.isLocked && stats) {
     return <LockedModeInterface user={user} stats={stats} />;
   }
 

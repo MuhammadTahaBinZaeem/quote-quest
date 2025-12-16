@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { History, Dice1, User as UserIcon, Quote } from "lucide-react";
-import type { User } from "@shared/schema";
+import type { Activity, User } from "@shared/schema";
 
 interface ActivityFeedProps {
   user?: User;
 }
 
 export default function ActivityFeed({ user }: ActivityFeedProps) {
-  const { data: activitiesData, isLoading } = useQuery({
+  const { data: activitiesData, isLoading } = useQuery<{ activities: Activity[] }>({
     queryKey: ['/api/activities'],
     enabled: !!user,
   });
@@ -27,7 +27,9 @@ export default function ActivityFeed({ user }: ActivityFeedProps) {
     }
   };
 
-  const formatTimestamp = (timestamp: string) => {
+  const formatTimestamp = (timestamp?: string | Date | null) => {
+    if (!timestamp) return 'Just now';
+
     const date = new Date(timestamp);
     const now = new Date();
     const diffInHours = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60));
@@ -73,7 +75,7 @@ export default function ActivityFeed({ user }: ActivityFeedProps) {
         </div>
       ) : (
         <div className="space-y-3">
-          {activities.map((activity: any) => (
+          {activities.map((activity) => (
             <div key={activity.id} className="activity-item">
               <div className="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
                 {getActivityIcon(activity.type)}
